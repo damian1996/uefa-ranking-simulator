@@ -1,0 +1,552 @@
+[
+    {
+        "code": "ENG",
+        "name": "England",
+        "ratings": [
+            21.0,
+            23.0,
+            17.375,
+            29.464
+        ]
+    },
+    {
+        "code": "ITA",
+        "name": "Italy",
+        "ratings": [
+            15.714,
+            22.357,
+            21.0,
+            21.875
+        ]
+    },
+    {
+        "code": "ESP",
+        "name": "Spain",
+        "ratings": [
+            18.428,
+            16.571,
+            16.062,
+            23.892
+        ]
+    },
+    {
+        "code": "GER",
+        "name": "Germany",
+        "ratings": [
+            16.214,
+            17.125,
+            19.357,
+            18.421
+        ]
+    },
+    {
+        "code": "FRA",
+        "name": "France",
+        "ratings": [
+            18.416,
+            12.583,
+            16.25,
+            17.928
+        ]
+    },
+    {
+        "code": "NED",
+        "name": "Netherlands",
+        "ratings": [
+            19.2,
+            13.5,
+            10.0,
+            15.25
+        ]
+    },
+    {
+        "code": "POR",
+        "name": "Portugal",
+        "ratings": [
+            12.916,
+            12.5,
+            11.0,
+            16.25
+        ]
+    },
+    {
+        "code": "BEL",
+        "name": "Belgium",
+        "ratings": [
+            6.6,
+            14.2,
+            14.4,
+            15.65
+        ]
+    },
+    {
+        "code": "TUR",
+        "name": "T\u00fcrkiye",
+        "ratings": [
+            6.7,
+            11.8,
+            12.0,
+            10.3
+        ]
+    },
+    {
+        "code": "CZE",
+        "name": "Czechia",
+        "ratings": [
+            6.7,
+            6.75,
+            13.5,
+            10.55
+        ]
+    },
+    {
+        "code": "GRE",
+        "name": "Greece",
+        "ratings": [
+            8.0,
+            2.125,
+            11.4,
+            12.687
+        ]
+    },
+    {
+        "code": "POL",
+        "name": "Poland",
+        "ratings": [
+            4.625,
+            7.75,
+            6.875,
+            11.75
+        ]
+    },
+    {
+        "code": "NOR",
+        "name": "Norway",
+        "ratings": [
+            7.625,
+            5.75,
+            8.0,
+            11.812
+        ]
+    },
+    {
+        "code": "DEN",
+        "name": "Denmark",
+        "ratings": [
+            7.8,
+            5.9,
+            8.5,
+            7.656
+        ]
+    },
+    {
+        "code": "SUI",
+        "name": "Switzerland",
+        "ratings": [
+            7.75,
+            8.5,
+            5.2,
+            7.05
+        ]
+    },
+    {
+        "code": "AUT",
+        "name": "Austria",
+        "ratings": [
+            10.4,
+            4.9,
+            4.8,
+            9.65
+        ]
+    },
+    {
+        "code": "CYP",
+        "name": "Cyprus",
+        "ratings": [
+            4.125,
+            5.1,
+            3.75,
+            10.562
+        ]
+    },
+    {
+        "code": "SCO",
+        "name": "Scotland",
+        "ratings": [
+            7.9,
+            3.5,
+            6.4,
+            9.25
+        ]
+    },
+    {
+        "code": "SWE",
+        "name": "Sweden",
+        "ratings": [
+            5.125,
+            6.25,
+            1.875,
+            11.375
+        ]
+    },
+    {
+        "code": "ISR",
+        "name": "Israel",
+        "ratings": [
+            6.75,
+            6.25,
+            8.75,
+            2.875
+        ]
+    },
+    {
+        "code": "CRO",
+        "name": "Croatia",
+        "ratings": [
+            6.0,
+            3.375,
+            5.875,
+            5.875
+        ]
+    },
+    {
+        "code": "HUN",
+        "name": "Hungary",
+        "ratings": [
+            2.75,
+            5.875,
+            4.5,
+            6.625
+        ]
+    },
+    {
+        "code": "ROU",
+        "name": "Romania",
+        "ratings": [
+            2.25,
+            6.25,
+            3.25,
+            7.75
+        ]
+    },
+    {
+        "code": "SRB",
+        "name": "Serbia",
+        "ratings": [
+            9.5,
+            5.375,
+            1.4,
+            3.725
+        ]
+    },
+    {
+        "code": "AZE",
+        "name": "Azerbaijan",
+        "ratings": [
+            4.375,
+            4.0,
+            5.875,
+            2.875
+        ]
+    },
+    {
+        "code": "SVN",
+        "name": "Slovenia",
+        "ratings": [
+            3.0,
+            2.125,
+            3.875,
+            9.093
+        ]
+    },
+    {
+        "code": "SVK",
+        "name": "Slovakia",
+        "ratings": [
+            4.125,
+            6.0,
+            5.0,
+            4.625
+        ]
+    },
+    {
+        "code": "UKR",
+        "name": "Ukraine",
+        "ratings": [
+            4.2,
+            5.7,
+            4.1,
+            3.6
+        ]
+    },
+    {
+        "code": "BUL",
+        "name": "Bulgaria",
+        "ratings": [
+            3.375,
+            4.5,
+            4.375,
+            3.625
+        ]
+    },
+    {
+        "code": "RUS",
+        "name": "Russia",
+        "ratings": [
+            5.3,
+            4.333,
+            4.333,
+            0.0
+        ]
+    },
+    {
+        "code": "IRL",
+        "name": "Republic of Ireland",
+        "ratings": [
+            2.875,
+            3.375,
+            1.5,
+            5.343
+        ]
+    },
+    {
+        "code": "ISL",
+        "name": "Iceland",
+        "ratings": [
+            1.5,
+            3.0,
+            3.833,
+            4.562
+        ]
+    },
+    {
+        "code": "MDA",
+        "name": "Moldova",
+        "ratings": [
+            5.25,
+            3.75,
+            2.0,
+            2.125
+        ]
+    },
+    {
+        "code": "KAZ",
+        "name": "Kazakhstan",
+        "ratings": [
+            2.875,
+            1.125,
+            3.125,
+            3.0
+        ]
+    },
+    {
+        "code": "ARM",
+        "name": "Armenia",
+        "ratings": [
+            1.875,
+            2.375,
+            2.25,
+            4.375
+        ]
+    },
+    {
+        "code": "FIN",
+        "name": "Finland",
+        "ratings": [
+            3.75,
+            2.625,
+            1.75,
+            2.25
+        ]
+    },
+    {
+        "code": "LVA",
+        "name": "Latvia",
+        "ratings": [
+            2.625,
+            2.75,
+            1.625,
+            3.875
+        ]
+    },
+    {
+        "code": "KOS",
+        "name": "Kosovo",
+        "ratings": [
+            2.333,
+            2.875,
+            3.0,
+            2.0
+        ]
+    },
+    {
+        "code": "BIH",
+        "name": "Bosnia and Herzegovina",
+        "ratings": [
+            1.625,
+            2.0,
+            2.25,
+            4.531
+        ]
+    },
+    {
+        "code": "FRO",
+        "name": "Faroe Islands",
+        "ratings": [
+            1.5,
+            2.25,
+            2.75,
+            1.5
+        ]
+    },
+    {
+        "code": "MLT",
+        "name": "Malta",
+        "ratings": [
+            1.875,
+            2.625,
+            1.5,
+            1.0
+        ]
+    },
+    {
+        "code": "LIE",
+        "name": "Liechtenstein",
+        "ratings": [
+            0.0,
+            6.5,
+            0.5,
+            0.5
+        ]
+    },
+    {
+        "code": "EST",
+        "name": "Estonia",
+        "ratings": [
+            3.666,
+            1.166,
+            0.125,
+            1.625
+        ]
+    },
+    {
+        "code": "ALB",
+        "name": "Albania",
+        "ratings": [
+            1.625,
+            0.875,
+            2.125,
+            1.25
+        ]
+    },
+    {
+        "code": "LTU",
+        "name": "Lithuania",
+        "ratings": [
+            1.75,
+            2.375,
+            1.125,
+            1.375
+        ]
+    },
+    {
+        "code": "NIR",
+        "name": "Northern Ireland",
+        "ratings": [
+            1.625,
+            1.25,
+            1.125,
+            1.5
+        ]
+    },
+    {
+        "code": "MKD",
+        "name": "North Macedonia",
+        "ratings": [
+            0.625,
+            1.625,
+            1.5,
+            0.666
+        ]
+    },
+    {
+        "code": "AND",
+        "name": "Andorra",
+        "ratings": [
+            1.5,
+            0.666,
+            1.666,
+            1.0
+        ]
+    },
+    {
+        "code": "BLR",
+        "name": "Belarus",
+        "ratings": [
+            0.25,
+            0.625,
+            1.75,
+            1.875
+        ]
+    },
+    {
+        "code": "LUX",
+        "name": "Luxembourg",
+        "ratings": [
+            1.25,
+            1.125,
+            2.25,
+            1.25
+        ]
+    },
+    {
+        "code": "MNE",
+        "name": "Montenegro",
+        "ratings": [
+            0.75,
+            1.0,
+            1.333,
+            2.5
+        ]
+    },
+    {
+        "code": "GIB",
+        "name": "Gibraltar",
+        "ratings": [
+            1.25,
+            0.875,
+            0.166,
+            1.5
+        ]
+    },
+    {
+        "code": "GEO",
+        "name": "Georgia",
+        "ratings": [
+            1.25,
+            1.125,
+            1.25,
+            1.25
+        ]
+    },
+    {
+        "code": "WAL",
+        "name": "Wales",
+        "ratings": [
+            1.5,
+            1.166,
+            0.625,
+            2.0
+        ]
+    },
+    {
+        "code": "SMR",
+        "name": "San Marino",
+        "ratings": [
+            0.166,
+            0.833,
+            0.333,
+            0.666
+        ]
+    }
+]

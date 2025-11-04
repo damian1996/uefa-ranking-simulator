@@ -1,0 +1,542 @@
+[
+    {
+        "team_url": "https://www.transfermarkt.com/fc-barcelona/startseite/verein/131",
+        "team_name": "fc-barcelona",
+        "market_valuation": "1.11b"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/pafos-fc/startseite/verein/45457",
+        "team_name": "pafos-fc",
+        "market_valuation": "26.20m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/juventus-turin/startseite/verein/506",
+        "team_name": "juventus-turin",
+        "market_valuation": "602.70m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/galatasaray-istanbul/startseite/verein/141",
+        "team_name": "galatasaray-istanbul",
+        "market_valuation": "305.20m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/fc-chelsea/startseite/verein/631",
+        "team_name": "fc-chelsea",
+        "market_valuation": "1.14b"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/fc-brugge/startseite/verein/2282",
+        "team_name": "fc-brugge",
+        "market_valuation": "194.40m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/fc-arsenal/startseite/verein/11",
+        "team_name": "fc-arsenal",
+        "market_valuation": "1.31b"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/borussia-dortmund/startseite/verein/16",
+        "team_name": "borussia-dortmund",
+        "market_valuation": "500.50m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/fc-liverpool/startseite/verein/31",
+        "team_name": "fc-liverpool",
+        "market_valuation": "1.15b"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/fc-villarreal/startseite/verein/1050",
+        "team_name": "fc-villarreal",
+        "market_valuation": "280.30m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/manchester-city/startseite/verein/281",
+        "team_name": "manchester-city",
+        "market_valuation": "1.21b"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/olympiakos-piraus/startseite/verein/683",
+        "team_name": "olympiakos-piraus",
+        "market_valuation": "119.95m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/fc-paris-saint-germain/startseite/verein/583",
+        "team_name": "fc-paris-saint-germain",
+        "market_valuation": "1.15b"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/ajax-amsterdam/startseite/verein/610",
+        "team_name": "ajax-amsterdam",
+        "market_valuation": "196.30m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/qarabag-fk/startseite/verein/10625",
+        "team_name": "qarabag-fk",
+        "market_valuation": "24.82m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/fc-kopenhagen/startseite/verein/190",
+        "team_name": "fc-kopenhagen",
+        "market_valuation": "75.35m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/sk-slavia-prag/startseite/verein/62",
+        "team_name": "sk-slavia-prag",
+        "market_valuation": "106.58m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/inter-mailand/startseite/verein/46",
+        "team_name": "inter-mailand",
+        "market_valuation": "693.80m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/fc-bayern-munchen/startseite/verein/27",
+        "team_name": "fc-bayern-munchen",
+        "market_valuation": "951.65m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/real-madrid/startseite/verein/418",
+        "team_name": "real-madrid",
+        "market_valuation": "1.40b"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/tottenham-hotspur/startseite/verein/148",
+        "team_name": "tottenham-hotspur",
+        "market_valuation": "920.60m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/psv-eindhoven/startseite/verein/383",
+        "team_name": "psv-eindhoven",
+        "market_valuation": "256.75m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/eintracht-frankfurt/startseite/verein/24",
+        "team_name": "eintracht-frankfurt",
+        "market_valuation": "383.90m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/atletico-madrid/startseite/verein/13",
+        "team_name": "atletico-madrid",
+        "market_valuation": "623.80m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/benfica-lissabon/startseite/verein/294",
+        "team_name": "benfica-lissabon",
+        "market_valuation": "357.00m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/bayer-04-leverkusen/startseite/verein/15",
+        "team_name": "bayer-04-leverkusen",
+        "market_valuation": "426.75m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/newcastle-united/startseite/verein/762",
+        "team_name": "newcastle-united",
+        "market_valuation": "751.83m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/fk-bodo-glimt/startseite/verein/501",
+        "team_name": "fk-bodo-glimt",
+        "market_valuation": "60.73m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/royale-union-saint-gilloise/startseite/verein/3948",
+        "team_name": "royale-union-saint-gilloise",
+        "market_valuation": "90.60m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/athletic-bilbao/startseite/verein/621",
+        "team_name": "athletic-bilbao",
+        "market_valuation": "369.70m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/olympique-marseille/startseite/verein/244",
+        "team_name": "olympique-marseille",
+        "market_valuation": "397.85m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/atalanta-bergamo/startseite/verein/800",
+        "team_name": "atalanta-bergamo",
+        "market_valuation": "459.10m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/as-monaco/startseite/verein/162",
+        "team_name": "as-monaco",
+        "market_valuation": "348.30m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/kairat-almaty/startseite/verein/10482",
+        "team_name": "kairat-almaty",
+        "market_valuation": "12.72m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/ssc-neapel/startseite/verein/6195",
+        "team_name": "ssc-neapel",
+        "market_valuation": "503.30m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/sporting-lissabon/startseite/verein/336",
+        "team_name": "sporting-lissabon",
+        "market_valuation": "456.50m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/panathinaikos-athen/startseite/verein/265",
+        "team_name": "panathinaikos-athen",
+        "market_valuation": "92.10m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/sk-sturm-graz/startseite/verein/122",
+        "team_name": "sk-sturm-graz",
+        "market_valuation": "53.08m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/vfb-stuttgart/startseite/verein/79",
+        "team_name": "vfb-stuttgart",
+        "market_valuation": "339.43m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/as-rom/startseite/verein/12",
+        "team_name": "as-rom",
+        "market_valuation": "406.00m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/pfk-ludogorets-razgrad/startseite/verein/31614",
+        "team_name": "pfk-ludogorets-razgrad",
+        "market_valuation": "48.85m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/nottingham-forest/startseite/verein/703",
+        "team_name": "nottingham-forest",
+        "market_valuation": "644.70m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/real-betis-sevilla/startseite/verein/150",
+        "team_name": "real-betis-sevilla",
+        "market_valuation": "215.50m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/go-ahead-eagles-deventer/startseite/verein/1435",
+        "team_name": "go-ahead-eagles-deventer",
+        "market_valuation": "31.10m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/fc-midtjylland/startseite/verein/865",
+        "team_name": "fc-midtjylland",
+        "market_valuation": "78.25m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/fc-bologna/startseite/verein/1025",
+        "team_name": "fc-bologna",
+        "market_valuation": "272.80m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/maccabi-tel-aviv/startseite/verein/119",
+        "team_name": "maccabi-tel-aviv",
+        "market_valuation": "26.73m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/red-bull-salzburg/startseite/verein/409",
+        "team_name": "red-bull-salzburg",
+        "market_valuation": "130.00m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/roter-stern-belgrad/startseite/verein/159",
+        "team_name": "roter-stern-belgrad",
+        "market_valuation": "81.30m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/ogc-nizza/startseite/verein/417",
+        "team_name": "ogc-nizza",
+        "market_valuation": "177.60m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/celtic-glasgow/startseite/verein/371",
+        "team_name": "celtic-glasgow",
+        "market_valuation": "132.65m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/celta-vigo/startseite/verein/940",
+        "team_name": "celta-vigo",
+        "market_valuation": "141.40m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/sk-brann/startseite/verein/1100",
+        "team_name": "sk-brann",
+        "market_valuation": "31.00m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/fc-porto/startseite/verein/720",
+        "team_name": "fc-porto",
+        "market_valuation": "391.80m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/sc-braga/startseite/verein/1075",
+        "team_name": "sc-braga",
+        "market_valuation": "135.00m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/gnk-dinamo-zagreb/startseite/verein/419",
+        "team_name": "gnk-dinamo-zagreb",
+        "market_valuation": "67.25m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/paok-thessaloniki/startseite/verein/1091",
+        "team_name": "paok-thessaloniki",
+        "market_valuation": "93.08m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/fc-utrecht/startseite/verein/200",
+        "team_name": "fc-utrecht",
+        "market_valuation": "75.15m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/fc-viktoria-pilsen/startseite/verein/941",
+        "team_name": "fc-viktoria-pilsen",
+        "market_valuation": "52.23m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/krc-genk/startseite/verein/1184",
+        "team_name": "krc-genk",
+        "market_valuation": "144.90m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/olympique-lyon/startseite/verein/1041",
+        "team_name": "olympique-lyon",
+        "market_valuation": "180.75m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/sc-freiburg/startseite/verein/60",
+        "team_name": "sc-freiburg",
+        "market_valuation": "162.70m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/ferencvaros-budapest/startseite/verein/279",
+        "team_name": "ferencvaros-budapest",
+        "market_valuation": "46.15m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/bsc-young-boys/startseite/verein/452",
+        "team_name": "bsc-young-boys",
+        "market_valuation": "72.60m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/malmo-ff/startseite/verein/496",
+        "team_name": "malmo-ff",
+        "market_valuation": "36.50m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/glasgow-rangers/startseite/verein/124",
+        "team_name": "glasgow-rangers",
+        "market_valuation": "104.45m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/fc-basel-1893/startseite/verein/26",
+        "team_name": "fc-basel-1893",
+        "market_valuation": "79.50m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/fcsb/startseite/verein/301",
+        "team_name": "fcsb",
+        "market_valuation": "48.42m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/feyenoord-rotterdam/startseite/verein/234",
+        "team_name": "feyenoord-rotterdam",
+        "market_valuation": "234.05m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/losc-lille/startseite/verein/1082",
+        "team_name": "losc-lille",
+        "market_valuation": "215.60m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/fenerbahce-istanbul/startseite/verein/36",
+        "team_name": "fenerbahce-istanbul",
+        "market_valuation": "291.80m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/aston-villa/startseite/verein/405",
+        "team_name": "aston-villa",
+        "market_valuation": "546.00m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/aek-athen/startseite/verein/2441",
+        "team_name": "aek-athen",
+        "market_valuation": "69.97m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/sk-rapid-wien/startseite/verein/170",
+        "team_name": "sk-rapid-wien",
+        "market_valuation": "51.15m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/fc-noah-erewan/startseite/verein/60368",
+        "team_name": "fc-noah-erewan",
+        "market_valuation": "13.80m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/lech-posen/startseite/verein/238",
+        "team_name": "lech-posen",
+        "market_valuation": "42.65m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/universitatea-craiova/startseite/verein/40812",
+        "team_name": "universitatea-craiova",
+        "market_valuation": "26.05m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/omonia-nikosia/startseite/verein/829",
+        "team_name": "omonia-nikosia",
+        "market_valuation": "16.65m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/fc-drita-gjilan/startseite/verein/33741",
+        "team_name": "fc-drita-gjilan",
+        "market_valuation": "6.58m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/dynamo-kiew/startseite/verein/338",
+        "team_name": "dynamo-kiew",
+        "market_valuation": "79.05m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/jagiellonia-bialystok/startseite/verein/2300",
+        "team_name": "jagiellonia-bialystok",
+        "market_valuation": "37.40m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/1-fsv-mainz-05/startseite/verein/39",
+        "team_name": "1-fsv-mainz-05",
+        "market_valuation": "157.57m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/kuopion-palloseura/startseite/verein/6251",
+        "team_name": "kuopion-palloseura",
+        "market_valuation": "6.85m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/bk-hacken/startseite/verein/1109",
+        "team_name": "bk-hacken",
+        "market_valuation": "19.45m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/shelbourne-fc/startseite/verein/3909",
+        "team_name": "shelbourne-fc",
+        "market_valuation": "3.35m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/rakow-czestochowa/startseite/verein/9644",
+        "team_name": "rakow-czestochowa",
+        "market_valuation": "37.05m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/az-alkmaar/startseite/verein/1090",
+        "team_name": "az-alkmaar",
+        "market_valuation": "124.33m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/shkendija-tetovo/startseite/verein/1167",
+        "team_name": "shkendija-tetovo",
+        "market_valuation": "7.10m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/shamrock-rovers/startseite/verein/3258",
+        "team_name": "shamrock-rovers",
+        "market_valuation": "4.42m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/slovan-bratislava/startseite/verein/540",
+        "team_name": "slovan-bratislava",
+        "market_valuation": "31.80m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/fc-lausanne-sport/startseite/verein/527",
+        "team_name": "fc-lausanne-sport",
+        "market_valuation": "26.95m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/rayo-vallecano/startseite/verein/367",
+        "team_name": "rayo-vallecano",
+        "market_valuation": "88.40m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/legia-warschau/startseite/verein/255",
+        "team_name": "legia-warschau",
+        "market_valuation": "40.95m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/ac-sparta-prag/startseite/verein/197",
+        "team_name": "ac-sparta-prag",
+        "market_valuation": "76.33m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/aek-larnaka/startseite/verein/2156",
+        "team_name": "aek-larnaka",
+        "market_valuation": "11.95m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/breidablik-kopavogur/startseite/verein/3737",
+        "team_name": "breidablik-kopavogur",
+        "market_valuation": "4.24m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/nk-celje/startseite/verein/710",
+        "team_name": "nk-celje",
+        "market_valuation": "11.10m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/shakhtar-donetsk/startseite/verein/660",
+        "team_name": "shakhtar-donetsk",
+        "market_valuation": "152.40m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/samsunspor/startseite/verein/152",
+        "team_name": "samsunspor",
+        "market_valuation": "49.90m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/hnk-rijeka/startseite/verein/144",
+        "team_name": "hnk-rijeka",
+        "market_valuation": "36.88m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/lincoln-red-imps-fc/startseite/verein/38204",
+        "team_name": "lincoln-red-imps-fc",
+        "market_valuation": "2.18m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/rc-strassburg-alsace/startseite/verein/667",
+        "team_name": "rc-strassburg-alsace",
+        "market_valuation": "278.30m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/ac-florenz/startseite/verein/430",
+        "team_name": "ac-florenz",
+        "market_valuation": "285.35m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/hsk-zrinjski-mostar/startseite/verein/6808",
+        "team_name": "hsk-zrinjski-mostar",
+        "market_valuation": "8.97m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/aberdeen-fc/startseite/verein/370",
+        "team_name": "aberdeen-fc",
+        "market_valuation": "22.20m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/hamrun-spartans/startseite/verein/17149",
+        "team_name": "hamrun-spartans",
+        "market_valuation": "5.26m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/sk-sigma-olmutz/startseite/verein/2311",
+        "team_name": "sk-sigma-olmutz",
+        "market_valuation": "18.52m"
+    },
+    {
+        "team_url": "https://www.transfermarkt.com/crystal-palace/startseite/verein/873",
+        "team_name": "crystal-palace",
+        "market_valuation": "484.52m"
+    }
+]

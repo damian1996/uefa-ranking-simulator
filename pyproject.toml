@@ -1,0 +1,17 @@
+[project]
+name = "uefa-ranking-simulator"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.14.2",
+    "fastapi>=0.120.0",
+    "lxml>=6.0.2",
+    "pandas>=2.3.3",
+    "playwright>=1.55.0",
+    "requests>=2.32.5",
+    "selenium>=4.36.0",
+    "uvicorn>=0.38.0",
+    "webdriver-manager>=4.0.2",
+]
