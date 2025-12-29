@@ -12,9 +12,9 @@ from datetime import datetime
 USER_AGENT = "insomnia/2023.3.0"
 
 TEAMS_PAGES = {
-    "uefachampionsleague": "https://www.uefa.com/uefachampionsleague/clubs/",
-    "uefaeuropaleague": "https://www.uefa.com/uefaeuropaleague/clubs/"
-    # "uefaconferenceleague": "https://www.uefa.com/uefaconferenceleague/clubs/"
+    # "uefachampionsleague": "https://www.uefa.com/uefachampionsleague/clubs/",
+    # "uefaeuropaleague": "https://www.uefa.com/uefaeuropaleague/clubs/"
+    "uefaconferenceleague": "https://www.uefa.com/uefaconferenceleague/clubs/"
 }
 
 def fetch_html(url: str, timeout: int = 10) -> Optional[str]:
@@ -168,7 +168,7 @@ def fetch_match(id: str):
         "status": status,
         "away_team": away_team,
         "home_team": home_team,
-        "data": date,
+        "date": date,
         "phase": phase,
         "round": round,
         "score_away_team": score_away_team,

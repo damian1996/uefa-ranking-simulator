@@ -1,63 +1,68 @@
 // src/FootballResults.js
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
     competitions,
     competitionsMap,
-    rounds, 
-    roundsMap,
-    SIMULATION_OPTIONS,
-    POWER_SCORES
+    roundsMap
 } from './data';
+import { BASE_URL } from './config';
 import './App.css'; 
 
-
-const simulateMatchScore = (teamA, teamB, method) => {
-    if (method === 'Randomly' || !POWER_SCORES[method]) {
-        // Purely random outcome (33% chance of home win, 33% away, 33% draw logic)
-        const r = Math.random();
-        if (r < 0.38) { return `${Math.floor(Math.random() * 3) + 1}:${Math.floor(Math.random() * 2)}`; } // Home Win ~38%
-        if (r < 0.62) { const d = Math.floor(Math.random() * 2); return `${d}:${d}`; } // Draw ~24%
-        return `${Math.floor(Math.random() * 2)}:${Math.floor(Math.random() * 3) + 1}`; // Away Win ~38%
-    }
-    
-    // Power-based simulation
-    const scores = POWER_SCORES[method];
-    const powerA = scores[teamA] || 50; // Use 50 as default if not in list
-    const powerB = scores[teamB] || 50;
-
-    const totalPower = powerA + powerB;
-    // Base chance of home win (e.g., 40%) + power difference influence
-    const baseHomeAdvantage = 0.40; 
-    const powerInfluence = (powerA - powerB) / totalPower * 0.2; // Max +/- 20% influence
-    
-    const chanceOfAWin = Math.max(0.2, Math.min(0.8, baseHomeAdvantage + powerInfluence));
-    
-    // Use the calculated chance
-    const r = Math.random();
-
-    if (r < chanceOfAWin) { 
-        return `${Math.floor(Math.random() * 3) + 1}:${Math.floor(Math.random() * 2)}`;
-    } else if (r < chanceOfAWin + 0.2) { 
-        const d = Math.floor(Math.random() * 2); 
-        return `${d}:${d}`;
-    } else {
-        return `${Math.floor(Math.random() * 2)}:${Math.floor(Math.random() * 3) + 1}`;
-    }
+const extractMatchday = (dateString) => {
+    const onlyMatchday = dateString.split('T')[0];
+    return onlyMatchday;
 };
+
+function beautifyDate(dateStr) {
+    const date = new Date(dateStr);
+    return date.getDate() + " " +
+         date.toLocaleString('en-US', { month: 'long' }) +
+         " " + date.getFullYear();
+}
+
 
 // --- Main Component ---
 function FootballResults() {
     const [selectedCompetition, setSelectedCompetition] = useState(competitions[0]);
-    const [selectedRound, setSelectedRound] = useState(rounds[0]);
-    const [matches, setMatches] = useState([]);
-    const [simulationMethod, setSimulationMethod] = useState(SIMULATION_OPTIONS[0].value);
+    const [rounds, setRounds] = useState([]);
+    const [selectedRound, setSelectedRound] = useState('');
+    const [finishedMatches, setFinishedMatches] = useState([]);
+    const [finishedMatchesInMatchday, setFinishedMatchesInMatchday] = useState([]);
+    const [matchDays, setMatchDays] = useState([]);
+    const [currentMatchdayIndex, setCurrentMatchdayIndex] = useState(0); // Index of the currently viewed date
+    const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
-    console.log("RENDERE", matches);
+
+    // Fetch rounds only once at component mount
+    useEffect(() => {
+        const fetchRounds = async () => {
+            const mode = 'past';
+            const url = `${BASE_URL}/rounds/${mode}`;
+            try {
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    const errorDetail = await response.json();
+                    throw new Error(errorDetail.detail || `HTTP error! Status: ${response.status}`);
+                }
+                const data = await response.json(); // expecting a list of round strings
+                setRounds(data);
+                setSelectedRound(data[0]); // set first round as default
+            } catch (err) {
+                console.error("Failed to fetch rounds:", err);
+                setError(err.message);
+            }
+        };
+        fetchRounds();
+    }, []);
 
     // Effect to regenerate the match list whenever competition or round changes
     useEffect(() => {
         const getMatches = async () => {
-            const BASE_URL = 'http://127.0.0.1:8000';
+            setLoading(true);
+            if (!selectedCompetition || !selectedRound) {
+                return;
+            } 
             const competitionName = competitionsMap[selectedCompetition];
             const roundName = roundsMap[selectedRound];
             const url = `${BASE_URL}/matches/${competitionName}/${roundName}`;
@@ -70,58 +75,58 @@ function FootballResults() {
                     throw new Error(errorDetail.detail || `HTTP error! Status: ${response.status}`);
                 }
 
-                const data = await response.json();
-                setMatches(data);
+                const data = await response.json();                
+                const alreadyFinished = data.filter(item => item.status === 'FINISHED');
+                setFinishedMatches(alreadyFinished);
+                // console.log(alreadyFinished);
+                
+                const uniqueDates = Array.from(new Set(alreadyFinished.map(m => extractMatchday(m.date)).sort()));
+                setMatchDays(uniqueDates);
+                // Reset to the first matchday
+                setCurrentMatchdayIndex(0);
+
+                const matchesInMatchday = alreadyFinished.filter(item => extractMatchday(item.date) == uniqueDates[0]);
+                setFinishedMatchesInMatchday(matchesInMatchday);
+                
                 setError(null);
             } catch (err) {
                 console.error("Fetch error: ", err);
                 setError(err.message);
             } finally {
-                // ...
+                setLoading(false);
             }
         };
         getMatches();
-    }, [selectedCompetition, selectedRound]);
+    }, [selectedCompetition, selectedRound, rounds]);
 
-    // Handler for Manual Score Entry
-    const handleScoreChange = useCallback((index, newScore) => {
-        setMatches(prevMatches => {
-            const updatedMatches = [...prevMatches];
-            // Only allow changing if it's NOT a known/fixed result
-            if (!updatedMatches[index].isKnown) {
-                updatedMatches[index] = {
-                    ...updatedMatches[index],
-                    score: newScore // Expecting format "X:Y" or empty
-                };
+    useEffect(() => {
+        const getCorrectMatchdayMatches = async () => {
+            try {                
+                const matchesInMatchday = finishedMatches.filter(item => extractMatchday(item.date) == matchDays[currentMatchdayIndex]);
+                setFinishedMatchesInMatchday(matchesInMatchday);
+                
+                setError(null);
+            } catch (err) {
+                console.error("Fetch error: ", err);
+                setError(err.message);
+            } finally {
+                setLoading(false);
             }
-            return updatedMatches;
-        });
-    }, []);
+        };
+        getCorrectMatchdayMatches();
+    }, [currentMatchdayIndex]);
 
-    // Handler for Simulation
-    const handleSimulate = () => {
-        if (simulationMethod === 'Manual Edit') {
-            alert("Select a simulation method (Transfermarkt, Opta, or Randomly) or enter scores manually.");
-            return;
-        }
 
-        const simulatedMatches = matches.map(match => {
-            // Keep the known results fixed
-            if (match.isKnown) {
-                return match;
-            }
-            
-            // Simulate missing results
-            const simulatedScore = simulateMatchScore(match.home, match.away, simulationMethod);
-            return {
-                ...match,
-                score: simulatedScore
-            };
-        });
-        setMatches(simulatedMatches);
+    const goToPreviousMatchday = () => {
+        setCurrentMatchdayIndex(prevIndex => Math.max(0, prevIndex - 1));
     };
 
-    const isSimulationMode = simulationMethod !== 'Manual Edit';
+    const goToNextMatchday = () => {
+        setCurrentMatchdayIndex(prevIndex => Math.min(matchDays.length - 1, prevIndex + 1));
+    };
+
+    const isFirstMatchday = currentMatchdayIndex === 0;
+    const isLastMatchday = currentMatchdayIndex === matchDays.length - 1;
 
     return (
         <div className="content-panel">
@@ -155,40 +160,59 @@ function FootballResults() {
                 </div>
             </div>
 
-            <div className="simulation-controls-container">
-                 <div className="control-group">
-                    <label>Result Entry Method:</label>
-                    <select 
-                        value={simulationMethod} 
-                        onChange={(e) => setSimulationMethod(e.target.value)}
-                        className="select-dropdown"
+            {/* <h3 className="match-list-heading">
+                {selectedCompetition} - {selectedRound}
+            </h3> */}
+
+            {/* Matchday Navigation Bar */}
+            {matchDays.length > 0 && (
+                <div className="matchday-nav">
+                    
+                    <button
+                        onClick={goToPreviousMatchday}
+                        disabled={isFirstMatchday || loading}
+                        className={`nav-btn ${isFirstMatchday || loading ? 'disabled' : ''}`}
                     >
-                        {SIMULATION_OPTIONS.map(option => (
-                            <option key={option.value} value={option.value}>{option.label}</option>
+                        Previous
+                    </button>
+
+                    <h3 className="matchday-heading">
+                        Matchday: {beautifyDate(matchDays[currentMatchdayIndex])}
+                    </h3>
+
+                    {/* Matchday Dropdown */}
+                    <select
+                        className="matchday-dropdown"
+                        value={matchDays[currentMatchdayIndex]}
+                        onChange={(e) => {
+                            const selectedDate = e.target.value;
+                            const newIndex = matchDays.indexOf(selectedDate);
+                            if (newIndex !== -1) setCurrentMatchdayIndex(newIndex);
+                        }}
+                    >
+                        {matchDays.map((day, i) => (
+                            <option key={i} value={day}>
+                                {beautifyDate(day)}
+                            </option>
                         ))}
                     </select>
-                </div>
-                {!isSimulationMode ? (
-                    <p className="note manual-note">
-                        *Enter results in the "Home:Away" format (e.g., 2:1) for missing matches below.
-                    </p>
-                ) : (
-                    <button onClick={handleSimulate} className="simulate-button">
-                        Run Simulation ({simulationMethod})
+
+                    <button
+                        onClick={goToNextMatchday}
+                        disabled={isLastMatchday || loading}
+                        className={`nav-btn ${isLastMatchday || loading ? 'disabled' : ''}`}
+                    >
+                        Next
                     </button>
-                )}
-            </div>
 
-            <h3 className="match-list-heading">
-                {selectedCompetition} - {selectedRound}
-            </h3>
+                </div>
+            )}
 
-            <div className="simulated-matches">
-                {matches.map((match, index) => {
+            <div className="finished-matches">
+                {/* {finishedMatches.map((match, index) => { */}
+                {finishedMatchesInMatchday.map((match, index) => {
                     const isFinished = match.status === 'FINISHED';
                     
-                    const shouldDisplayScore = isFinished || (match.isKnown && isSimulationMode);
-
                     const scoreValue = isFinished 
                         ? `${match.score_home_team} : ${match.score_away_team}` 
                         : (match.score_home_team && match.score_away_team) 
@@ -210,22 +234,11 @@ function FootballResults() {
                             </div>
 
                             {/* Conditional Rendering for Score Input/Display */}
-                            {shouldDisplayScore ? (
-                                // Display Score (Immutable/Finished/Simulated)
+                            {
                                 <span className="match-score-display known-score">
                                     {scoreValue || 'N/A'}
                                 </span>
-                            ) : (
-                                // Input Field (Editable)
-                                <input
-                                    type="text"
-                                    // The value in the input field will be the score if present, otherwise blank for entry
-                                    value={scoreValue}
-                                    onChange={(e) => handleScoreChange(index, e.target.value)}
-                                    className="score-input"
-                                    placeholder="e.g. 2:1"
-                                />
-                            )}
+                            }
 
                             {/* <span className="match-team away-team">{match.away_team}</span> */}
                             <div className="match-team away-team">
@@ -242,10 +255,6 @@ function FootballResults() {
                     );
                 })}
             </div>
-
-            <p className="note">
-                **Known results are marked with a green border and cannot be changed.**
-            </p>
         </div>
     );
 }

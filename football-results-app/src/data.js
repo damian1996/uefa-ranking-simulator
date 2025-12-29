@@ -85,6 +85,7 @@ export const rounds = [
     'Third qualyfing round',
     'Play-offs',
     'League Phase',
+    'KO Play-offs',
     'Round of 16',
     'Quarter-finals',
     'Semi-finals',
@@ -97,16 +98,12 @@ export const roundsMap = {
     'Third qualyfing round': 'THIRD_QUALIFYING',
     'Play-offs': 'PLAY_OFF',
     'League Phase': 'GROUP_STANDINGS',
+    'KO Play-offs': 'KO_PLAY_OFF',
     'Round of 16': 'ROUND16',
     'Quarter-finals': 'QUARTER',
     'Semi-finals': 'SEMIFINAL',
     'Final': 'FINAL'
 };
-
-export const fixedMatches = [
-    { home: 'Legia Warszwa', away: 'Dinamo Zagreb', score: '2:1', isKnown: true },
-    { home: 'Lech Poznan', away: 'Sparta Prague', score: '0:0', isKnown: true },
-];
 
 export const SIMULATION_OPTIONS = [
     { value: 'Manual Edit', label: 'Manual Edit' },
@@ -115,15 +112,11 @@ export const SIMULATION_OPTIONS = [
     { value: 'Randomly', label: 'Simulate Randomly' },
 ];
 
-export const POWER_SCORES = {
-    'Transfermarkt Team Values': {
-        'Legia Warszwa': 50.0, 'Lech Poznan': 65.0, 'Rakow': 40.0, 'Dinamo Zagreb': 75.0, 'Sparta Prague': 60.0,
-        'Ajax': 100.0, 'Benfica': 90.0, 'Porto': 80.0, 'Celtic': 70.0, 'Rangers': 68.0 
-    },
-    'Opta Power Ranking': {
-        'Legia Warszwa': 75.0, 'Lech Poznan': 85.0, 'Rakow': 60.0, 'Dinamo Zagreb': 88.0, 'Sparta Prague': 78.0,
-        'Ajax': 95.0, 'Benfica': 92.0, 'Porto': 87.0, 'Celtic': 80.0, 'Rangers': 75.0
-    }
-};
+export const SIMULATION_OPTIONS_DB = {
+    'Manual Edit': 'manual',
+    'Transfermarkt Team Values': 'transfermarkt',
+    'Opta Power Ranking': 'opta',
+    'Randomly': 'random'
+}
 
 export default footballClubsData;

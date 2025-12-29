@@ -1,73 +1,100 @@
 // src/CountryClubs.js
-import React, { useEffect, useState } from "react";
-import "./App.css";
-// import "./CountryClubs.css"
+import React, { useEffect, useRef } from "react";
+import './App.css';
+import "./CountryClubs.css";
 
-export default function CountryClubs({ country, onClose }) {
-    const [clubs, setClubs] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-    console.log('eeggegee', clubs);
+export default function CountryClubs({ country, countryFlag, clubPoints, clubsLogos, onClose }) {
+    const panelRef = useRef(null);
 
+    /* Close on ESC */
     useEffect(() => {
-        const fetchClubs = async () => {
-            const BASE_URL = "http://127.0.0.1:8000";
-            try {
-                const res = await fetch(`${BASE_URL}/clubs/${country}`);
-                const data = await res.json();
-                const uniqueClubs = data.filter((o, index, arr) =>
-                    arr.findIndex(item => item.name === o.name) === index
-                );
-                setClubs(uniqueClubs);
-            } catch (err) {
-                setError("Failed loading clubs");
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        fetchClubs();
-    }, [country]);
-
-    useEffect(() => {
-        const handleKeyDown = (e) => {
+        const handleKey = (e) => {
             if (e.key === "Escape") {
                 onClose();
             }
         };
+        window.addEventListener("keydown", handleKey);
 
-        window.addEventListener("keydown", handleKeyDown);
-
-        return () => {
-            window.removeEventListener("keydown", handleKeyDown);
-        };
+        return () => window.removeEventListener("keydown", handleKey);
     }, [onClose]);
 
-    console.log(clubs);
+
+    /* Close when clicking outside */
+    useEffect(() => {
+        const handleClickOutside = (e) => {
+            if (panelRef.current && !panelRef.current.contains(e.target)) {
+                onClose();
+            }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, [onClose]);
+
+
+    if (!clubPoints) return null;
 
     return (
-        <div className="clubs-modal">
-            <div className="clubs-content">
-                <h3>{country} Clubs</h3>
-                <button className="close-button" onClick={onClose}>✖</button>
+        <div className="clubs-overlay">
+            <div className="clubs-container" ref={panelRef}>
+                
+                <button className="clubs-close-btn" onClick={onClose}>
+                    ✕
+                </button>
 
-                {loading && <p>Loading clubs…</p>}
-                {error && <p className="error">{error}</p>}
+                <h3
+                className="clubs-title"
+                style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',   // <-- centers horizontally
+                    gap: '8px',
+                    backgroundColor: '#f0f0f0',
+                    padding: '4px 8px',
+                    borderRadius: '4px'
+                }}
+                >
+                {countryFlag && (
+                    <img
+                    src={`data:image/png;base64,${countryFlag}`}
+                    alt={`${country} flag`}
+                    style={{
+                        width: '28px',
+                        height: '20px',
+                        objectFit: 'contain',
+                        backgroundColor: 'transparent'
+                    }}
+                    />
+                )}
+                {country} — Clubs & Points
+                </h3>
 
-                <ul className="club-list">
-                    {clubs.map((c) => (
-                        <li key={c.name} className="club-item">
-                            {c.logo_base64 && (
-                                <img
-                                    src={`data:image/png;base64,${c.logo_base64}`}
-                                    alt={c.name}
-                                    className="club-logo"
-                                />
-                            )}
-                            <span>{c.name}</span>
-                        </li>
-                    ))}
-                </ul>
+                
+
+                <div className="clubs-list">
+                    {Object.entries(clubPoints).map(([club, points]) => {
+                        const logo = clubsLogos?.[club];
+                        return (
+                            <div key={club} className="club-card">
+                                <div className="club-logo">
+                                    {logo ? (
+                                        <img
+                                            src={`data:image/png;base64,${logo}`}
+                                            alt={`${club} logo`}
+                                            style={{ width: "32px", height: "32px", objectFit: "contain" }}
+                                        />
+                                    ) : (
+                                        <div className="club-logo-placeholder">No Logo</div>
+                                    )}
+                                </div>
+
+                                <div className="club-name">{club}</div>
+
+                                <div className="club-points">{points.toFixed(3)}</div>
+                            </div>
+                        );
+                    })}
+                </div>
             </div>
         </div>
     );

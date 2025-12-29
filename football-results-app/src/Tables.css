@@ -1,0 +1,26 @@
+.form-result {
+  position: relative;
+}
+
+.form-result:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 130%;
+  background: #333;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  font-size: 11px;
+  z-index: 100;
+}
+
+.club-name {
+    text-align: left !important;
+    font-weight: 500;
+}
+
+.club-logo {
+    margin-right: 8px; /* adjust as needed */
+    vertical-align: middle; /* optional: keeps text aligned nicely */
+}

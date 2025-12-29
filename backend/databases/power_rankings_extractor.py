@@ -1,9 +1,15 @@
 import json
+from argparse import ArgumentParser
 from difflib import get_close_matches
 from typing import Dict, List
 from .power_rankings_db import create_database, insert_clubs_ratings
 from ..main import get_clubs
 
+def parse_args():
+    parser = ArgumentParser()
+    parser.add_argument("--mode", default='update', choices=['insert', 'update'])
+
+    return parser.parse_args()
 
 def load_json_data(path):
     with open(path, 'r', encoding='utf-8') as f:
@@ -11,7 +17,7 @@ def load_json_data(path):
 
 exceptions_mapping_tf_to_db = {
     'ac-florenz': 'Fiorentina',
-    'fc-paris-saint-germain': 'PSG',
+    'fc-paris-saint-germain': 'Paris',
     'ajax-amsterdam': 'Ajax',
     'inter-mailand': 'Inter',
     'psv-eindhoven': 'PSV',
@@ -100,6 +106,11 @@ def extract_power_rankings_data(
     return power_rankings_info
 
 if __name__ == '__main__':
-    create_database()
-    power_rankings_data = extract_power_rankings_data()
-    insert_clubs_ratings(power_rankings_data)
+    args = parse_args()
+
+    if args.mode == 'insert':
+        create_database()
+        power_rankings_data = extract_power_rankings_data()
+        insert_clubs_ratings(power_rankings_data)
+    elif args.mode == 'update':
+        pass

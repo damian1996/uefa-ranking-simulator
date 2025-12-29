@@ -1,8 +1,29 @@
+from argparse import ArgumentParser
 import base64
 import json
 import requests
 
-from .matches_db import create_database, insert_country, insert_club, insert_match
+from typing import List
+
+from .matches_db import (
+    create_database, 
+    insert_country, 
+    insert_club, 
+    insert_match, 
+    insert_rounds, 
+    fetch_all_matches,
+    fetch_all_rounds,
+    get_unfinished_matches
+)
+from ..uefa_downloader import fetch_match
+
+
+def parse_args():
+    parser = ArgumentParser()
+    parser.add_argument("--mode", default='update', choices=['insert', 'update'])
+
+    return parser.parse_args()
+
 
 uefa_countries_dict = {
     "ALB": {"name": "Albania", "flag": "https://flagpedia.net/data/flags/w580/al.png"},
@@ -198,31 +219,105 @@ def save_matches_to_db(matches):
     for match_id, match_data in matches.items():
         insert_match(match_data)
 
+def update_matches():
+    matches_to_update = get_unfinished_matches()
+    for match_data in matches_to_update:
+        updated_match = fetch_match(match_data[0])
+        if updated_match.get('status') != 'FINISHED':
+            continue
+
+        match_data = {
+            "id": match_data[0],
+            "status": "FINISHED",
+            "date": updated_match.get('date'),
+            "competition": match_data[3],
+            "phase": match_data[4],
+            "round": match_data[5],
+            "score_away_team": updated_match.get('score_away_team'),
+            "score_home_team": updated_match.get('score_home_team'),
+            "home_club_id": match_data[8],
+            "away_club_id": match_data[9],
+        }
+        insert_match(match_data)
+        print("Updated", match_data["id"])
+
+def update_rounds(matches_data):
+    roundsDB = [
+        'FIRST_QUALIFYING',
+        'SECOND_QUALIFYING',
+        'THIRD_QUALIFYING',
+        'PLAY_OFF',
+        'GROUP_STANDINGS',
+        'KO_PLAY_OFF',
+        'ROUND16',
+        'QUARTER',
+        'SEMIFINAL',
+        'FINAL'
+    ]
+
+    rounds_per_statuses = {round: {'MISSING'} for round in roundsDB}
+    
+    for match in matches_data:
+        status = match[1]
+        round = match[5]
+        rounds_per_statuses[round].add(status)
+
+    insert_rounds(rounds_per_statuses)
+    
+def get_rounds(mode: str) -> List[str]:
+    '''
+    Possible choices for mode are ['past', 'future']
+    '''
+    rounds_info = fetch_all_rounds()
+    if mode == 'past':
+        return [
+            round_name for (round_name, status) in rounds_info
+            if status in ['FINISHED', 'IN_PROGRESS']
+        ]
+    elif mode == 'future':
+        return [
+            round_name for (round_name, status) in rounds_info
+            if status in ['IN_PROGRESS', 'UPCOMING', 'MISSING']
+        ]
+
 
 if __name__ == '__main__':
-    create_database()
-    competitions = {
-        "UCL": "uefachampionsleague",
-        "UEL": "uefaeuropaleague",
-        "UECL": "uefaconferenceleague"
-    }
+    args = parse_args()
+    
+    if args.mode == 'insert':
+        create_database()
+        competitions = {
+            "UCL": "uefachampionsleague",
+            "UEL": "uefaeuropaleague",
+            "UECL": "uefaconferenceleague"
+        }
 
-    data = []
-    
-    for comp_abbrv, comp_full_name in competitions.items():
-        matches_path = f"data/matches_{comp_full_name}.json"
-        matches_data = read_matches_json_file(matches_path)
-    
-        for match in matches_data:
-            match["competition"] = comp_abbrv
+        data = []
         
-        data.append(matches_data)
-    
-    unique_countries = parse_countries(data)
-    countries_ids = save_countries_to_db(unique_countries)
-    unique_clubs = parse_clubs(data, countries_ids)
-    clubs_ids = save_clubs_to_db(unique_clubs)
-    unique_matches = parse_matches(data, clubs_ids)
-    save_matches_to_db(unique_matches)
+        for comp_abbrv, comp_full_name in competitions.items():
+            matches_path = f"data/matches_{comp_full_name}.json"
+            matches_data = read_matches_json_file(matches_path)
+        
+            for match in matches_data:
+                match["competition"] = comp_abbrv
+                # match["date"] = match["date"]
 
-    print("Databases successfully filled with values!")
+            data.append(matches_data)
+        
+        unique_countries = parse_countries(data)
+        countries_ids = save_countries_to_db(unique_countries)
+        unique_clubs = parse_clubs(data, countries_ids)
+        clubs_ids = save_clubs_to_db(unique_clubs)
+        unique_matches = parse_matches(data, clubs_ids)
+        save_matches_to_db(unique_matches)
+        matches = fetch_all_matches()
+        update_rounds(matches)
+
+        print("Databases successfully filled with values!")
+
+    elif args.mode == 'update':
+        # create_database()
+        update_matches()
+        matches = fetch_all_matches()
+        update_rounds(matches)
+        fetch_all_rounds()
