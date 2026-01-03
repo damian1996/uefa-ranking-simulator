@@ -119,6 +119,7 @@ def insert_match(match_data):
     conn.close()
     print(f"Inserted match {match_data['id']}")
     
+
 def insert_rounds(rounds_per_statuses):
     conn = sqlite3.connect("football.db")
     cursor = conn.cursor()
@@ -154,6 +155,7 @@ def get_unfinished_matches(DB_PATH=None):
 
     return [m for m in matches]
 
+
 def get_matches_to_simulate(DB_PATH=None):
     conn = sqlite3.connect(DB_PATH or "football.db")
     conn.row_factory = sqlite3.Row
@@ -184,6 +186,7 @@ def get_matches_to_simulate(DB_PATH=None):
 
     return [dict(m) for m in matches]
 
+
 def fetch_all_matches():
     conn = sqlite3.connect("football.db")
     cursor = conn.cursor()
@@ -196,6 +199,7 @@ def fetch_all_matches():
 
     return [m for m in matches]
 
+
 def fetch_all_rounds():
     conn = sqlite3.connect("football.db")
     cursor = conn.cursor()
@@ -207,6 +211,7 @@ def fetch_all_rounds():
     conn.close()
 
     return list(rounds)
+
 
 def insert_simulated_match(match_data, DB_PATH):
     conn = sqlite3.connect(DB_PATH or "football.db")
@@ -225,6 +230,7 @@ def insert_simulated_match(match_data, DB_PATH):
     conn.close()
     # print(f"Inserted simulated match {match_data['id']}")
 
+
 def delete_simulated_matches(DB_PATH):
     conn = sqlite3.connect(DB_PATH or "football.db")
     cursor = conn.cursor()
@@ -233,6 +239,7 @@ def delete_simulated_matches(DB_PATH):
     
     conn.close()
     print(f"Cleaned simulated_matches table.")
+
 
 def get_all_clubs_in_group_stage(DB_PATH):
     conn = sqlite3.connect(DB_PATH or "football.db")

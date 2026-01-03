@@ -1,7 +1,7 @@
 // src/Tables.js
 import React, { useEffect, useState, useMemo } from 'react';
-import { BASE_URL } from './config';
-import './Tables.css'; 
+import { BASE_URL } from './consts/config';
+import './css/Tables.css'; 
 
 const LEAGUES = ["Champions League", "Europa League", "Conference League"];
 const LEAGUES_TO_SHORTNAMES = {

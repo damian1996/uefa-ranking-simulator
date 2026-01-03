@@ -4,6 +4,8 @@ export const footballClubsData = {
     'Rakow': ['1:1', '1:0']
 };
 
+export const SEASONS = ['2021/22', '2022/23', '2023/24', '2024/25', '2025/26'];
+
 export const uefaCountries = [
   "England",
   "Italy",

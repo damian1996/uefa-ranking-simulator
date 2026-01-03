@@ -27,7 +27,9 @@ def parse_rankings(json_str: str):
                 'club_name': club_info.get('contestantClubName'),
                 'contestant_name': club_info.get('contestantName'),
                 'contestant_code': club_info.get('contestantCode'),
-                'rank': club_info.get('rank')
+                'rank': club_info.get('rank'),
+                'currentRating': club_info.get('currentRating'),
+                'optaId': club_info.get('optaId')
             })
 
     return parsed_ranking_data

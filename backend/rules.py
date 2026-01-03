@@ -40,7 +40,7 @@ points_for_league_phase = {
     'UECL': 0
 }
 
-group_matches_per_tournament = {
+group_matches_per_comp = {
     'UCL': 8,
     'UEL': 8,
     'UECL': 6
@@ -64,7 +64,7 @@ def knockout_bonus(competition, rounds_progressed):
     bonus_map = {"UCL": 1.5, "UEL": 1.0, "UECL": 0.5}
     return rounds_progressed * bonus_map.get(competition, 0)
 
-def compute_points_per_club(matches, group_phase_pos = None):
+def compute_points_per_club(matches, group_stats = None):
     full_points = 0.0
     for m in matches:
         full_points += result_to_points[m.get('result')] / (1.0 if m.get('phase') == 'TOURNAMENT' else 2.0)
@@ -73,8 +73,9 @@ def compute_points_per_club(matches, group_phase_pos = None):
     tournament_comp = next((m.get('competition') for m in matches if m.get('phase') == 'TOURNAMENT'), None)
     full_points += points_for_league_phase.get(tournament_comp) if is_group_reached else 0.0
 
-    if group_phase_pos:
-        full_points += calculate_bonus_points(tournament_comp, group_phase_pos)
+    if group_stats:
+        if group_stats['played'] == group_matches_per_comp[group_stats['competition_name']]:
+            full_points += calculate_bonus_points(tournament_comp, group_stats['pos'])
 
     return full_points
 

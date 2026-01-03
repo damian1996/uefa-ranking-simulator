@@ -1,7 +1,7 @@
 // src/CountryClubs.js
 import React, { useEffect, useRef } from "react";
-import './App.css';
-import "./CountryClubs.css";
+import './css/App.css';
+import "./css/CountryClubs.css";
 
 export default function CountryClubs({ country, countryFlag, clubPoints, clubsLogos, onClose }) {
     const panelRef = useRef(null);

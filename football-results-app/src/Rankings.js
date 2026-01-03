@@ -1,19 +1,17 @@
 // src/Rankings.js
 import React, { useEffect, useState, useMemo } from 'react';
 import CountryClubs from "./CountryClubs";
-import { BASE_URL } from './config';
-import './App.css';
-
-const SEASONS = ['2021/22', '2022/23', '2023/24', '2024/25', '2025/26'];
-
+import { BASE_URL } from './consts/config';
+import { SEASONS } from './consts/data';
+import './css/App.css';
 
 function Rankings() {
     let [rankings, setRankings] = useState([]);
     let [rankingsWithSimulations, setRankingsWithSimulations] = useState([]);
-    const [selectedCountry, setSelectedCountry] = useState(null);
-    const [selectedLogo, setSelectedLogo] = useState(null);
     let [clubPoints, setClubPoints] = useState({});
     let [clubPointsWithSimulations, setClubPointsWithSimulations] = useState({});
+    const [selectedCountry, setSelectedCountry] = useState(null);
+    const [selectedLogo, setSelectedLogo] = useState(null);
     const [clubLogos, setClubLogos] = useState({});
     const [simulationMode, setSimulationMode] = useState(false);
     

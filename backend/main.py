@@ -178,6 +178,8 @@ def get_matches_by_club(club_id: int):
     # Convert to dict and mark simulated flag
     results = []
 
+    real_matches_ids = set([dict(m).get('id') for m in real_matches])
+
     for row in real_matches:
         match_dict = dict(row)
         match_dict["simulated"] = False
@@ -186,6 +188,10 @@ def get_matches_by_club(club_id: int):
     for row in simulated_matches or []:
         match_dict = dict(row)
         match_dict["simulated"] = True
+
+        if match_dict.get('id') in real_matches_ids:
+            continue
+
         results.append(match_dict)
 
     return results
@@ -289,39 +295,6 @@ def get_matches_by_country(country_name: str):
     return [dict(m) for m in matches]
 
 
-# @app.get("/country_points_curr_season", response_model=Tuple[float, List[Dict], List[Dict]])
-# def get_points_for_country_curr_season(country_name: str):
-#     clubs = get_clubs_per_country(country_name)
-#     nr_of_clubs = len(clubs)
-#     points_for_clubs = {}
-#     logos_for_clubs = {}
-#     points_for_country = 0.0
-    
-#     for club in clubs:
-#         stats_per_club = []
-#         club_id = club.get('id')
-#         matches_per_club = get_matches_by_club(club_id)
-#         if len(matches_per_club) == 0:
-#             nr_of_clubs -= 1
-#             continue
-        
-#         for m in matches_per_club:
-#             res = check_club_result_in_match(m, club_id)
-#             if res:
-#                 stats_per_club.append({
-#                     'result': res,
-#                     'phase': m.get('phase'),
-#                     'competition': m.get('competition'),
-#                     'simulated': m.get('simulated')
-#                 })
-        
-#         p = compute_points_per_club(stats_per_club) / nr_of_clubs
-#         points_for_clubs[club.get('name')] = p
-#         points_for_country += p
-#         logos_for_clubs[club.get('name')] = club.get('logo_base64')
-
-#     return points_for_country, points_for_clubs, logos_for_clubs
-
 # # === ROUTE 5
 @app.get(
     "/country_points_curr_season",
@@ -331,11 +304,23 @@ def get_matches_by_country(country_name: str):
         Dict[str, str]
     ]
 )
-def get_points_for_country_curr_season(country_name: str):
+def get_points_for_country_curr_season(country_name: str, league_tables: Dict, league_tables_with_sims: Dict):
+    def get_club_group_stage_stats(league_tables):
+        if not league_tables: return None
+
+        for competition, clubs_positions in league_tables.items():
+            if club_id in clubs_positions:
+                return {
+                    'pos': clubs_positions[club_id]['pos'],
+                    'played': clubs_positions[club_id]['played'],
+                    'competition_name': competition
+                }
+
+        return None
+    
     clubs = get_clubs_per_country(country_name)
     nr_of_clubs = len(clubs)
 
-    # RESULTS FOR BOTH MODES
     points_for_clubs_real = {}
     points_for_clubs_sim = {}
     points_for_country_real = 0.0
@@ -357,7 +342,7 @@ def get_points_for_country_curr_season(country_name: str):
 
         # Build stats separately
         stats_real = []
-        stats_sim  = []
+        stats_sim = []
 
         for matches, is_sim in [(real_matches, False), (sim_matches, True)]:
             for m in matches:
@@ -370,15 +355,21 @@ def get_points_for_country_curr_season(country_name: str):
                         'simulated': is_sim
                     })
 
-        # Compute points separately
-        p_real = compute_points_per_club(stats_real) / nr_of_clubs if stats_real else 0
-        p_sim  = compute_points_per_club(stats_sim)  / nr_of_clubs if stats_sim  else 0
+        group_stats = get_club_group_stage_stats(league_tables)
+        p_real = compute_points_per_club(
+            stats_real, group_stats=group_stats
+        ) / nr_of_clubs if stats_real else 0
+
+        group_stats_sims = get_club_group_stage_stats(league_tables_with_sims)
+        p_sim = compute_points_per_club(
+            stats_sim, group_stats=group_stats_sims
+        ) / nr_of_clubs if stats_sim  else 0
 
         points_for_clubs_real[club.get("name")] = p_real
-        points_for_clubs_sim[club.get("name")]  = p_real + p_sim
+        points_for_clubs_sim[club.get("name")] = p_real + p_sim
 
         points_for_country_real += p_real
-        points_for_country_sim  += p_sim
+        points_for_country_sim += p_sim
 
     return (
         points_for_country_real,
@@ -389,13 +380,118 @@ def get_points_for_country_curr_season(country_name: str):
     )
 
 
+@app.get("/league_tables", response_model=Tuple[Dict[str, List], Dict[str, List]])
+def get_league_phases_tables():
+    club_data = get_all_clubs_in_group_stage(DB_PATH)
+    club_ids = [{'id': c[0], 'name': c[1], 'logo': c[3]} for c in club_data]
+    id_to_name = {c['id']: c['name'] for c in club_ids}
+
+    tournaments = { 'UCL': [], 'UEL': [], 'UECL': [] }
+    tournaments_sims = { 'UCL': [], 'UEL': [], 'UECL': [] }
+
+    def process_match_stats(matches, club_id):
+        stats = {
+            'win': 0, 'draw': 0, 'loss': 0, 'scored': 0, 'away_scored': 0,
+            'conceded': 0, 'points': 0, 'away_wins': 0, 'history': []
+        }
+        
+        for m in matches:
+            h_id, a_id = m.get('home_club_id'), m.get('away_club_id')
+            h_score, a_score = m.get('score_home_team'), m.get('score_away_team')
+            is_home = (club_id == h_id)
+            
+            if h_score == a_score:
+                res = 'D'
+                stats['draw'] += 1
+                stats['points'] += 1
+            elif (is_home and h_score > a_score) or (not is_home and a_score > h_score):
+                res = 'W'
+                stats['win'] += 1
+                if not is_home:
+                    stats['away_wins'] += 1
+
+                stats['points'] += 3
+            else:
+                res = 'L'
+                stats['loss'] += 1
+
+            stats['scored'] += h_score if is_home else a_score
+            stats['conceded'] += a_score if is_home else h_score
+            if not is_home:
+                stats['away_scored'] += a_score
+            
+            match_str = f"{id_to_name[h_id]} {h_score}:{a_score} {id_to_name[a_id]}"
+            stats['history'].append((res, match_str))
+            
+        return stats
+
+    for club in club_ids:
+        c_id = club['id']
+        all_matches = get_matches_by_club(c_id)
+        
+        gs_matches = [m for m in all_matches if m.get('round') == 'GROUP_STANDINGS']
+        if not gs_matches:
+            continue
+            
+        real_matches = [m for m in gs_matches if not m.get('simulated')]
+        tournament = gs_matches[0]['competition']
+
+        for target_list, match_set in [(tournaments, real_matches), (tournaments_sims, gs_matches)]:
+            s = process_match_stats(match_set, c_id)
+            target_list[tournament].append({
+                'club_id': c_id,
+                'club_name': club['name'],
+                'logo': club['logo'],
+                'played': len(match_set),
+                'win': s['win'],
+                'away_wins': 0,
+                'draw': s['draw'],
+                'loss': s['loss'],
+                'scored': s['scored'],
+                'conceded': s['conceded'],
+                'away_scored': 0,
+                'points': s['points'],
+                'matches_history': s['history']
+            })
+
+    def sort_table(table_dict):
+        for t_name in table_dict:
+            table_dict[t_name].sort(
+                key=lambda x: (
+                    x['points'], x['scored'] - x['conceded'], x['scored'], x['away_scored'], x['win'], x['away_wins']
+                ), 
+                reverse=True
+            )
+
+    sort_table(tournaments)
+    sort_table(tournaments_sims)
+
+    return tournaments, tournaments_sims
+
+
 @app.get("/rankings", response_model=List[Dict])
 def get_points_for_all_countries():
+    def filter_league_tables(league_tables):
+        return {
+            competition_name: {
+                club_res.get('club_id'): {
+                    'pos': pos + 1,
+                    'played': club_res.get('played')
+                }
+                for pos, club_res in enumerate(results)
+            }
+            for competition_name, results in league_tables.items()
+        }
+
     countries_info = get_countries()
     country_code_to_logo = {
         info['abbrv']: info['logo_base64']
         for info in countries_info
     }
+
+    league_tables, league_tables_with_sims = get_league_phases_tables()
+    league_tables = filter_league_tables(league_tables)
+    league_tables_with_sims = filter_league_tables(league_tables_with_sims)
 
     path = "../data/uefa_coeffs.json"
     with open(path, "r") as f:
@@ -410,7 +506,7 @@ def get_points_for_all_countries():
                 curr_season_points_sim,
                 clubs_points_sim,
                 clubs_logos
-            ) = get_points_for_country_curr_season(country_stats["name"])
+            ) = get_points_for_country_curr_season(country_stats["name"], league_tables, league_tables_with_sims)
             
             country_stats["ratings"].append(round(curr_season_points_real, 3))
             country_stats["ratings_with_sim"].append(round(curr_season_points_real + curr_season_points_sim, 3))
@@ -420,97 +516,6 @@ def get_points_for_all_countries():
             country_stats["logo"] = logo if logo else country_code_to_logo["POL"]
 
         return rankings
-
-
-@app.get("/league_tables", response_model=Tuple[Dict[str, List], Dict[str, List]])
-def get_league_phases_tables():
-    def compute_stats(matches, club_id_to_name, club_id): 
-        matches_history = []
-        for m in matches:
-            h_club_id, a_club_id = m.get('home_club_id'), m.get('away_club_id')
-            home = club_id == h_club_id
-            h_score, a_score = m.get('score_home_team'), m.get('score_away_team')
-            if h_score == a_score:
-                res = 'D'
-            else:
-                res = 'W' if (home and h_score > a_score) or (not home and h_score < a_score) else 'L'
-
-            matches_history.append({
-                'result': res, 
-                'played_home': home, 
-                'home_name': club_id_to_name[h_club_id], 
-                'away_name': club_id_to_name[a_club_id], 
-                'home_score': h_score, 
-                'away_score': a_score,
-                'str_result': f'{club_id_to_name[h_club_id]} {h_score}:{a_score} {club_id_to_name[a_club_id]}'
-            })
-        
-        return matches_history
-
-    tournaments_results = {'UCL': [], 'UEL': [], 'UECL': []}
-    tournamets_results_with_sims = {'UCL': [], 'UEL': [], 'UECL': []}
-    club_ids = [
-        {'id': c[0], 'name': c[1], 'logo': c[3]} 
-        for c in get_all_clubs_in_group_stage(DB_PATH)
-    ]
-    clubs_id_to_name = {club.get('id'): club.get('name') for club in club_ids}
-
-    for club in club_ids:
-        all_matches = get_matches_by_club(club.get('id'))
-        matches_with_sims = [m for m in all_matches if m.get('round') == 'GROUP_STANDINGS']
-        if not len(matches_with_sims):
-            continue
-        
-        matches = [m for m in matches_with_sims if not m.get('simulated')]
-
-        tournament = matches[0]['competition']
-
-
-        stats = compute_stats(matches, clubs_id_to_name, club.get('id'))
-        stats_with_sims = compute_stats(matches_with_sims, clubs_id_to_name, club.get('id'))
-        tournaments_results[tournament].append({
-            'club_name': club.get('name'),
-            'logo': club.get('logo'),
-            'played': len(matches),
-            'win': sum([s['result'] == 'W' for s in stats]),
-            'draw': sum([s['result'] == 'D' for s in stats]),
-            'loss': sum([s['result'] == 'L' for s in stats]),
-            'scored': sum([s['home_score'] if s['played_home'] else s['away_score'] for s in stats]),
-            'conceded': sum([s['away_score'] if s['played_home'] else s['home_score'] for s in stats]),
-            'points': 3 * sum([s['result'] == 'W' for s in stats]) + sum([s['result'] == 'D' for s in stats]),
-            'matches_history': [(s['result'], s['str_result']) for s in stats]
-        })
-
-        tournaments_results[tournament].sort(
-            key=lambda x: (
-                x['points'], 
-                x['scored'] - x['conceded']
-            ),
-            reverse=True
-        )
-                
-        tournamets_results_with_sims[tournament].append({
-            'club_name': club.get('name'),
-            'logo': club.get('logo'),
-            'played': len(matches),
-            'win': sum([s['result'] == 'W' for s in stats_with_sims]),
-            'draw': sum([s['result'] == 'D' for s in stats_with_sims]),
-            'loss': sum([s['result'] == 'L' for s in stats_with_sims]),
-            'scored': sum([s['home_score'] if s['played_home'] else s['away_score'] for s in stats_with_sims]),
-            'conceded': sum([s['away_score'] if s['played_home'] else s['home_score'] for s in stats_with_sims]),
-            'points': 3 * sum([s['result'] == 'W' for s in stats_with_sims]) + sum([s['result'] == 'D' for s in stats_with_sims]),
-            'matches_history': [(s['result'], s['str_result']) for s in stats_with_sims]
-        })
-
-        tournamets_results_with_sims[tournament].sort(
-            key=lambda x: (
-                x['points'], 
-                x['scored'] - x['conceded']
-            ),
-            reverse=True
-        )
-
-    return tournaments_results, tournamets_results_with_sims
 
 
 @app.get("/rounds/{mode}", response_model=List[str])
